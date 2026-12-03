@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wajiha Fatima — Software Project Manager</title>
+<meta name="description" content="Wajiha Fatima — Software Project Manager specialising in Agile & Scrum delivery of web development and UI/UX projects. Karachi, Pakistan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b17; --bg2:#0c1224; --card:rgba(255,255,255,.04); --line:rgba(255,255,255,.09);
+  --text:#e9edf7; --muted:#96a0b8; --a:#ff8a5c; --b:#ffd166; --c:#6c8cff;
+  --grad:linear-gradient(100deg,var(--a),var(--b));
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Sora,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--a);color:#111}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+section{padding:110px 0;position:relative}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-style:italic;letter-spacing:0}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* backdrop */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.38;animation:drift 22s ease-in-out infinite alternate}
+.blob.one{width:520px;height:520px;background:#ff7a4d;top:-160px;right:-120px}
+.blob.two{width:460px;height:460px;background:#3d5cff;top:38vh;left:-180px;animation-duration:28s;animation-delay:-6s}
+.blob.three{width:380px;height:380px;background:#ffc94d;bottom:-180px;right:20%;opacity:.2;animation-duration:34s}
+.grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.35;mask-image:radial-gradient(ellipse at 50% 0,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 0,#000 10%,transparent 70%)}
+@keyframes drift{to{transform:translate(70px,90px) scale(1.18)}}
+
+/* progress + nav */
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--grad);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(10,15,30,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);animation:drop .9s var(--ease) both}
+nav a{font-size:13px;padding:8px 14px;border-radius:999px;color:var(--muted);transition:color .25s,background .25s;white-space:nowrap}
+nav a:hover{color:var(--text);background:rgba(255,255,255,.07)}
+nav .logo{width:34px;height:34px;padding:0;display:grid;place-items:center;background:var(--grad);color:#14110c;font-weight:700;font-size:13px}
+nav .cta{background:var(--text);color:#0b1020;font-weight:600}
+nav .cta:hover{background:#fff;color:#0b1020}
+@keyframes drop{from{opacity:0;transform:translate(-50%,-30px)}}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:140px 0 80px}
+.pill{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);border:1px solid var(--line);padding:7px 14px;border-radius:999px;background:var(--card)}
+.dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+h1{font-size:clamp(52px,10.5vw,138px);line-height:.95;letter-spacing:-.045em;font-weight:700;margin:26px 0 22px}
+h1 .line{display:block;overflow:hidden;padding-bottom:.08em}
+h1 .line span{display:inline-block;animation:rise 1.1s var(--ease) both}
+h1 .line:nth-child(2) span{animation-delay:.12s}
+@keyframes rise{from{transform:translateY(110%) rotate(4deg)}}
+.role{font-size:clamp(18px,2.4vw,26px);color:var(--muted);min-height:1.7em}
+.role b{color:var(--text);font-weight:500}
+.caret{display:inline-block;width:2px;height:1.05em;background:var(--a);margin-left:3px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{max-width:600px;color:var(--muted);margin:22px 0 34px;font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .3s var(--ease),box-shadow .3s}
+.btn.primary{background:var(--grad);color:#17120a;box-shadow:0 10px 40px -10px rgba(255,138,92,.6)}
+.btn.ghost{border:1px solid var(--line);background:var(--card)}
+.btn:hover{transform:translateY(-3px)}
+.btn.primary:hover{box-shadow:0 18px 50px -10px rgba(255,138,92,.8)}
+.btn svg{transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:70px}
+.stat{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--card);backdrop-filter:blur(6px)}
+.stat strong{display:block;font-size:clamp(30px,4vw,44px);line-height:1.1;font-weight:600;letter-spacing:-.03em}
+.stat span{font-size:13px;color:var(--muted)}
+.fade{animation:fadeUp 1s var(--ease) both}
+.d1{animation-delay:.35s}.d2{animation-delay:.5s}.d3{animation-delay:.65s}.d4{animation-delay:.8s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);padding:20px 0;overflow:hidden;background:rgba(255,255,255,.02);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:flex;gap:44px;width:max-content;animation:scroll 46s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track span{font-size:clamp(20px,2.6vw,30px);white-space:nowrap;display:flex;align-items:center;gap:44px;color:var(--muted)}
+.track span::after{content:"✦";color:var(--a);font-size:.6em}
+.track span:nth-child(even){font-family:"Instrument Serif",serif;font-style:italic;color:var(--text)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* headings + reveal */
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--a);display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--a)}
+h2{font-size:clamp(34px,5.4vw,62px);line-height:1.05;letter-spacing:-.035em;font-weight:600;margin-bottom:48px;max-width:820px}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+.rv.in{opacity:1;transform:none}
+
+/* cards */
+.card{position:relative;border:1px solid var(--line);border-radius:22px;padding:28px;background:var(--card);overflow:hidden;transition:transform .45s var(--ease),border-color .3s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,160,110,.16),transparent 45%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover{transform:translateY(-6px);border-color:rgba(255,160,110,.4)}
+.card:hover::before{opacity:1}
+
+/* about */
+.about{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:start}
+.about p.big{font-size:clamp(19px,2.2vw,25px);line-height:1.5;color:#cfd6e6}
+.about p.big em{font-family:"Instrument Serif",serif;color:var(--b);font-size:1.12em}
+.facts{display:grid;gap:12px}
+.fact{display:flex;justify-content:space-between;gap:16px;padding:16px 20px;border:1px solid var(--line);border-radius:16px;background:var(--card);font-size:14px}
+.fact span{color:var(--muted)}
+.fact b{font-weight:500;text-align:right}
+
+/* lifecycle */
+.flow{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;position:relative;margin-top:10px}
+.flow::before{content:"";position:absolute;top:21px;left:3%;right:3%;height:2px;background:var(--line)}
+.flow::after{content:"";position:absolute;top:21px;left:3%;height:2px;width:94%;background:var(--grad);transform:scaleX(0);transform-origin:0 50%;transition:transform 2.4s var(--ease) .2s}
+.flow.in::after{transform:scaleX(1)}
+.step{text-align:center;position:relative;z-index:1;opacity:0;transform:translateY(18px);transition:.7s var(--ease);transition-delay:calc(var(--i)*.28s + .2s)}
+.flow.in .step{opacity:1;transform:none}
+.step i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;background:var(--bg2);border:1px solid var(--line);font-style:normal;font-size:13px;font-weight:600;color:var(--b);transition:.4s var(--ease)}
+.step:hover i{background:var(--grad);color:#17120a;transform:scale(1.15)}
+.step b{display:block;font-size:14px;font-weight:500}
+.step small{color:var(--muted);font-size:12px;display:block;line-height:1.4;margin-top:4px}
+
+/* competencies */
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{padding:12px 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14.5px;transition:.35s var(--ease);cursor:default}
+.chip:hover{background:var(--grad);color:#17120a;border-color:transparent;transform:translateY(-4px) rotate(-1.5deg)}
+
+/* experience */
+.job{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:flex-end;padding-bottom:26px;margin-bottom:30px;border-bottom:1px solid var(--line)}
+.job h3{font-size:clamp(28px,4vw,44px);letter-spacing:-.03em;line-height:1.1;font-weight:600}
+.job p{color:var(--muted)}
+.job .when{text-align:right;font-size:14px;color:var(--muted)}
+.job .when b{display:block;color:var(--text);font-weight:500;font-size:16px}
+.wins{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.win .n{font-family:"Instrument Serif",serif;font-style:italic;font-size:34px;line-height:1;color:var(--a);margin-bottom:14px;display:block}
+.win h4{font-size:17px;font-weight:600;margin-bottom:8px;letter-spacing:-.01em}
+.win p{font-size:14px;color:var(--muted)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.skill .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(255,138,92,.12);color:var(--a);margin-bottom:18px;transition:.45s var(--ease)}
+.skill:hover .ico{background:var(--grad);color:#17120a;transform:rotate(-8deg) scale(1.08)}
+.skill h4{font-size:18px;font-weight:600;margin-bottom:8px}
+.skill p{font-size:14px;color:var(--muted);margin-bottom:16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:11.5px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.06);color:#c3cbdd}
+
+/* education + certs */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.tl{position:relative;padding-left:30px}
+.tl::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--a),transparent)}
+.tl li{list-style:none;position:relative;padding-bottom:30px}
+.tl li::before{content:"";position:absolute;left:-30px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--a);transition:.3s}
+.tl li:hover::before{background:var(--a);box-shadow:0 0 0 6px rgba(255,138,92,.18)}
+.tl h4{font-size:18px;font-weight:600;letter-spacing:-.01em}
+.tl p{color:var(--muted);font-size:14px}
+h3.sub{font-size:22px;font-weight:600;margin-bottom:26px;letter-spacing:-.02em}
+.stack{display:grid;gap:14px}
+.cert{display:flex;gap:16px;align-items:flex-start;padding:22px}
+.cert .ico{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(255,209,102,.12);color:var(--b)}
+.cert h4{font-size:16px;font-weight:600}
+.cert p{font-size:13.5px;color:var(--muted)}
+.cert ul{margin:10px 0 0 16px;color:var(--muted);font-size:13.5px;display:grid;gap:6px}
+
+/* contact */
+.contact{text-align:center;padding-bottom:70px}
+.contact h2{margin-inline:auto;font-size:clamp(44px,9vw,116px);margin-bottom:26px}
+.contact p{color:var(--muted);max-width:520px;margin:0 auto 36px}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media (max-width:900px){
+  section{padding:80px 0}
+  .about,.two{grid-template-columns:1fr}
+  .wins,.skills{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .flow{grid-template-columns:1fr;gap:18px}
+  .flow::before,.flow::after{display:none}
+  .step{display:grid;grid-template-columns:44px 1fr;column-gap:16px;text-align:left;align-items:center}
+  .step i{margin:0;grid-row:span 2}
+  nav a:not(.logo):not(.cta){display:none}
+}
+@media (max-width:560px){.wins,.skills{grid-template-columns:1fr}.job .when{text-align:left}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.step{opacity:1;transform:none}
+  .flow::after{transform:scaleX(1)}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="bg"><div class="grid"></div><div class="blob one"></div><div class="blob two"></div><div class="blob three"></div></div>
+<div id="bar"></div>
+
+<nav>
+  <a class="logo" href="#top" aria-label="Home">WF</a>
+  <a href="#about">About</a>
+  <a href="#experience">Experience</a>
+  <a href="#skills">Skills</a>
+  <a href="#education">Education</a>
+  <a class="cta" href="#contact">Let's talk</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="pill fade"><span class="dot"></span>Open to project management roles · Karachi, Pakistan</div>
+    <h1><span class="line"><span>Wajiha</span></span><span class="line"><span class="serif grad">Fatima</span></span></h1>
+    <p class="role fade d1">I do <b id="typed"></b><span class="caret"></span></p>
+    <p class="lead fade d2">Software Project Manager with a Computer Science background, leading web development and UI/UX projects from the first idea to release and beyond — on time, within scope and on budget.</p>
+    <div class="btns fade d3">
+      <a class="btn primary" href="#contact">Get in touch
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn ghost" href="#experience">See my work</a>
+    </div>
+    <div class="stats fade d4">
+      <div class="stat"><strong><span data-count="2">0</span><span class="grad">+</span></strong><span>Years leading delivery</span></div>
+      <div class="stat"><strong><span data-count="15">0</span></strong><span>Core competencies</span></div>
+      <div class="stat"><strong><span data-count="2">0</span></strong><span>Professional certifications</span></div>
+      <div class="stat"><strong class="serif grad">End-to-end</strong><span>Ideation → post-launch support</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="track">
+  <span>Agile &amp; Scrum</span><span>Sprint Planning</span><span>Stakeholder Management</span><span>Risk Mitigation</span><span>Budgeting</span><span>Quality Assurance</span><span>Backlog Management</span><span>Cross-Functional Leadership</span><span>Requirement Gathering</span><span>Resource Planning</span>
+</div></div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow rv">About</div>
+    <h2 class="rv">The bridge between <span class="serif grad">clients, stakeholders</span> and the teams who build.</h2>
+    <div class="about">
+      <p class="big rv">I'm a Software Project Manager with a BS in Computer Science and <em>2 years</em> of experience leading end-to-end delivery of web development and UI/UX projects. I run sprint planning, backlog prioritization, daily stand-ups and retrospectives to keep multiple cross-functional teams of developers and designers moving together — and I'm known for <em>clear communication</em>, stakeholder alignment and delivering what was promised.</p>
+      <div class="facts">
+        <div class="fact rv" style="--i:1"><span>Role</span><b>Software Project Manager</b></div>
+        <div class="fact rv" style="--i:2"><span>Method</span><b>Agile &amp; Scrum</b></div>
+        <div class="fact rv" style="--i:3"><span>Focus</span><b>Web development &amp; UI/UX</b></div>
+        <div class="fact rv" style="--i:4"><span>Degree</span><b>BS Computer Science</b></div>
+        <div class="fact rv" style="--i:5"><span>Based in</span><b>Karachi, Pakistan</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process" style="padding-top:20px">
+  <div class="wrap">
+    <div class="eyebrow rv">How I deliver</div>
+    <h2 class="rv">One owner across the <span class="serif grad">whole lifecycle.</span></h2>
+    <div class="flow" id="flow">
+      <div class="step" style="--i:0"><i>01</i><b>Ideation</b><small>Discovery calls &amp; scoping</small></div>
+      <div class="step" style="--i:1"><i>02</i><b>Requirements</b><small>Needs into defined scope</small></div>
+      <div class="step" style="--i:2"><i>03</i><b>Sprint planning</b><small>Backlog, estimates, capacity</small></div>
+      <div class="step" style="--i:3"><i>04</i><b>Development</b><small>Stand-ups &amp; unblocking</small></div>
+      <div class="step" style="--i:4"><i>05</i><b>QA &amp; UAT</b><small>Structured quality reviews</small></div>
+      <div class="step" style="--i:5"><i>06</i><b>Release</b><small>Demos &amp; sign-off</small></div>
+      <div class="step" style="--i:6"><i>07</i><b>Support</b><small>Ongoing post-launch care</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="competencies">
+  <div class="wrap">
+    <div class="eyebrow rv">Core competencies</div>
+    <h2 class="rv">What I bring to <span class="serif grad">every project.</span></h2>
+    <div class="chips" id="chips"></div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow rv">Work experience</div>
+    <div class="job rv">
+      <div><h3>iVisionGate</h3><p>Project Manager · Head of Sales &amp; Marketing</p></div>
+      <div class="when"><b>Oct 2024 — Oct 2026</b>Karachi, Pakistan</div>
+    </div>
+    <div class="wins">
+      <article class="card win rv" style="--i:0"><span class="n">01</span><h4>End-to-end delivery</h4><p>Led web development and UI/UX projects from ideation, scoping and requirement gathering through development, release and ongoing post-launch support.</p></article>
+      <article class="card win rv" style="--i:1"><span class="n">02</span><h4>Agile &amp; Scrum rollout</h4><p>Implemented Scrum across delivery teams — sprint planning, backlog grooming, daily stand-ups, reviews and retrospectives — improving predictability and team velocity.</p></article>
+      <article class="card win rv" style="--i:2"><span class="n">03</span><h4>Multi-team coordination</h4><p>Coordinated cross-functional teams of developers and designers working in parallel across several client projects and product lines, with seamless hand-offs.</p></article>
+      <article class="card win rv" style="--i:0"><span class="n">04</span><h4>Primary point of contact</h4><p>Ran discovery calls, progress demos and status meetings to keep clients, internal teams and senior stakeholders aligned throughout the lifecycle.</p></article>
+      <article class="card win rv" style="--i:1"><span class="n">05</span><h4>Risk management</h4><p>Identified risks, dependencies and blockers early, developed mitigation plans and escalated proactively to protect timelines and scope.</p></article>
+      <article class="card win rv" style="--i:2"><span class="n">06</span><h4>Budgets &amp; resources</h4><p>Managed project budgets, estimates and resource allocation, balancing team capacity across concurrent projects to deliver cost-efficiently.</p></article>
+      <article class="card win rv" style="--i:0"><span class="n">07</span><h4>Quality &amp; UAT</h4><p>Established structured quality-review and UAT processes so every deliverable met client requirements, internal standards and business goals.</p></article>
+      <article class="card win rv" style="--i:1"><span class="n">08</span><h4>Documentation &amp; reporting</h4><p>Prepared project plans, timelines, proposals, sprint reports and status updates, giving stakeholders full visibility at every stage.</p></article>
+      <article class="card win rv" style="--i:2"><span class="n">09</span><h4>Sales leadership</h4><p>Led the full sales cycle — lead generation, proposals, negotiation and closing — building long-term client relationships that drove repeat business.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow rv">Skills</div>
+    <h2 class="rv">A toolkit built for <span class="serif grad">predictable delivery.</span></h2>
+    <div class="skills">
+      <article class="card skill rv" style="--i:0">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 4 3 5-7"/></svg></div>
+        <h4>Project &amp; Delivery Management</h4><p>Planning, scope definition and on-time, on-budget delivery.</p>
+        <div class="tags"><span>Timelines</span><span>Milestones</span><span>Dependency tracking</span><span>Budgeting</span><span>Resource allocation</span></div>
+      </article>
+      <article class="card skill rv" style="--i:1">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></div>
+        <h4>Agile &amp; Scrum</h4><p>Continuous improvement across multiple scrum teams.</p>
+        <div class="tags"><span>Sprint planning</span><span>Backlog prioritization</span><span>User stories</span><span>Stand-ups</span><span>Retrospectives</span></div>
+      </article>
+      <article class="card skill rv" style="--i:2">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h4>Risk &amp; Quality Management</h4><p>Catching problems before they reach the client.</p>
+        <div class="tags"><span>Risk identification</span><span>Mitigation planning</span><span>Escalation</span><span>Quality reviews</span><span>Acceptance testing</span></div>
+      </article>
+      <article class="card skill rv" style="--i:0">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h4>Communication &amp; Leadership</h4><p>Aligning clients, stakeholders and teams.</p>
+        <div class="tags"><span>Meetings</span><span>Presentations</span><span>Written reporting</span><span>Team motivation</span></div>
+      </article>
+      <article class="card skill rv" style="--i:1">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></div>
+        <h4>Technical Background</h4><p>A Computer Science foundation that lets me speak the team's language.</p>
+        <div class="tags"><span>SDLC</span><span>Frontend development</span><span>Web development</span><span>UI/UX workflows</span></div>
+      </article>
+      <article class="card skill rv" style="--i:2">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <h4>Tools</h4><p>Microsoft Office Suite for plans, budgets, reports and presentations.</p>
+        <div class="tags"><span>Word</span><span>Excel</span><span>PowerPoint</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap two">
+    <div>
+      <div class="eyebrow rv">Education</div>
+      <h3 class="sub rv">Academic journey</h3>
+      <ul class="tl">
+        <li class="rv" style="--i:1"><h4>Bachelor of Science in Computer Science</h4><p>Ziauddin University · Karachi, Pakistan</p></li>
+        <li class="rv" style="--i:2"><h4>Intermediate (Pre-Engineering)</h4><p>Army Public Schools and Colleges System · Karachi, Pakistan</p></li>
+        <li class="rv" style="--i:3"><h4>Matriculation</h4><p>Fatimiyah Girls' School · Karachi, Pakistan</p></li>
+      </ul>
+    </div>
+    <div>
+      <div class="eyebrow rv">Certifications &amp; affiliations</div>
+      <h3 class="sub rv">Beyond the classroom</h3>
+      <div class="stack">
+        <div class="card cert rv" style="--i:1">
+          <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M9 14l-2 7 5-3 5 3-2-7"/></svg></div>
+          <div><h4>Frontend Development</h4><p>Code Girls by Consulnet Corporation</p></div>
+        </div>
+        <div class="card cert rv" style="--i:2">
+          <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+          <div><h4>Cybersecurity</h4><p>Code Girls by Consulnet Corporation, in collaboration with Secure Beans</p></div>
+        </div>
+        <div class="card cert rv" style="--i:3">
+          <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6"/></svg></div>
+          <div><h4>Public Relations Team Member</h4><p>IEEE Ziauddin University Student Branch</p>
+            <ul><li>Planned and coordinated IEEE webinars and seminars on emerging technologies — timelines, speakers and logistics.</li><li>Worked with the executive committee on communications and outreach to industry professionals and guest speakers.</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow rv" style="justify-content:center">Contact</div>
+    <h2 class="rv">Let's ship <span class="serif grad">something great.</span></h2>
+    <p class="rv">Have a project that needs a steady hand, or a team that needs a delivery lead? I'd love to hear about it.</p>
+    <div class="links rv">
+      <a class="btn primary" href="mailto:wajihaa.fatimaa1920@gmail.com">wajihaa.fatimaa1920@gmail.com</a>
+      <a class="btn ghost" href="tel:+923343159010">+92 334 3159010</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><footer><span>© <span id="yr"></span> Wajiha Fatima</span><span>Software Project Manager · Agile &amp; Scrum Delivery</span></footer></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('#yr').textContent=new Date().getFullYear();
+
+// competency chips
+['End-to-End Project Management','Agile & Scrum Methodologies','Sprint Planning & Retrospectives','Backlog Management','Multi-Team / Multi-Project Delivery','Stakeholder Management','Risk Management & Mitigation','Budgeting & Cost Control','Resource Planning','Requirement Gathering','Quality Assurance','Cross-Functional Leadership','Project Documentation & Reporting','Client Relationship Management','SDLC & Technical Fluency']
+.forEach((t,i)=>{const e=document.createElement('span');e.className='chip rv';e.style.setProperty('--i',i%8);e.textContent=t;$('#chips').append(e)});
+
+// seamless marquee: duplicate the track once
+$('#track').innerHTML+=$('#track').innerHTML;
+
+// scroll reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  e.target.classList.add('in');io.unobserve(e.target);
+}),{threshold:.15});
+$$('.rv,#flow').forEach(e=>io.observe(e));
+
+$$('[data-count]').forEach(el=>{
+  const n=+el.dataset.count;
+  if(still){el.textContent=n;return}
+  const t0=performance.now()+900;
+  (function tick(t){const p=Math.min(Math.max((t-t0)/1200,0),1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)})(t0);
+});
+
+// typed roles
+const roles=['Agile & Scrum delivery.','sprint planning.','stakeholder alignment.','risk management.','on-time, on-budget projects.'];
+const typed=$('#typed');
+if(still)typed.textContent=roles[0];
+else{let r=0,c=0,del=false;(function type(){
+  const w=roles[r];typed.textContent=w.slice(0,c);
+  let d=del?35:70;
+  if(!del&&c===w.length){del=true;d=1700}
+  else if(del&&c===0){del=false;r=(r+1)%roles.length;d=350}
+  else c+=del?-1:1;
+  setTimeout(type,d)})()}
+
+// scroll progress bar
+const bar=$('#bar');
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight||1)})`},{passive:true});
+
+// cursor spotlight on cards
+$$('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
+</script>
+</body>
+</html>
